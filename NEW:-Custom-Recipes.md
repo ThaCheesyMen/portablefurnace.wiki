@@ -274,6 +274,3 @@ Or restart the server.
 
 ### ✅ Done!
 
-Your users will now be prompted to download and apply the resource pack when they join the server (if `forced: true`), or they can opt in manually.
-
-Would you like me to help generate a sample `config.yml` or the SHA-1 hash of your ZIP if you upload it?
