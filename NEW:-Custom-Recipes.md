@@ -182,3 +182,98 @@ Progress (<33%) | STONE | 2002
 </li>
 </ul>
 <hr>
+
+### To integrate your custom resource pack with **[[ResourcePackManager](https://www.spigotmc.org/resources/resourcepackmanager.15990/)](https://www.spigotmc.org/resources/resourcepackmanager.15990/)** (or a similar plugin that manages server-side resource packs), follow these steps:
+
+---
+
+## 🧩 Step-by-Step: Adding to ResourcePackManager
+
+### 1. **Host Your Resource Pack Zip**
+
+Upload your zipped `MyCustomFurnacePack.zip` somewhere accessible via a **direct download link** (HTTP/HTTPS). Options:
+
+* ✅ Dropbox (make sure it’s a *direct* link)
+* ✅ GitHub Releases
+* ✅ A custom web server
+* ✅ Google Drive (with link conversion)
+
+**Example Link Format:**
+
+```
+https://example.com/resourcepacks/MyCustomFurnacePack.zip
+```
+
+> 🔥 Make sure your file is publicly accessible and doesn’t require login or redirect.
+
+---
+
+### 2. **Configure `config.yml` of ResourcePackManager**
+
+Open the `plugins/ResourcePackManager/config.yml` and add an entry for your new pack.
+
+```yaml
+packs:
+  mycustomfurnace:
+    url: "https://example.com/resourcepacks/MyCustomFurnacePack.zip"
+    hash: "sha1_hash_here"
+    forced: false
+    priority: 10
+    permission: "resourcepack.mycustomfurnace"
+```
+
+#### What the Fields Mean:
+
+* **url**: Direct download link to the `.zip` file
+* **hash**: SHA-1 hash of the zip (used by Minecraft to validate the file)
+* **forced**: Set to `true` if you want to *require* users to accept it
+* **priority**: Higher number = higher load priority
+* **permission**: Optional permission node (e.g., only apply to players with this)
+
+---
+
+### 3. **Generate the SHA-1 Hash**
+
+Minecraft requires a SHA-1 checksum of the `.zip` file. You can generate it with:
+
+#### On Linux/macOS:
+
+```bash
+sha1sum MyCustomFurnacePack.zip
+```
+
+#### On Windows:
+
+```powershell
+Get-FileHash -Path .\MyCustomFurnacePack.zip -Algorithm SHA1
+```
+
+Copy the resulting hash into the `hash:` field in the config.
+
+---
+
+### 4. **Give Permissions (Optional)**
+
+If you're using permissions:
+
+* Assign `resourcepack.mycustomfurnace` to the group or players who should get the pack.
+
+---
+
+### 5. **Reload the Plugin**
+
+After updating the config, run:
+
+```
+/resourcepack reload
+```
+
+Or restart the server.
+
+---
+
+### ✅ Done!
+
+Your users will now be prompted to download and apply the resource pack when they join the server (if `forced: true`), or they can opt in manually.
+
+Would you like me to help generate a sample `config.yml` or the SHA-1 hash of your ZIP if you upload it?
