@@ -183,8 +183,6 @@ Progress (<33%) | STONE | 2002
 </ul>
 <hr>
 
-### To integrate your custom resource pack with **[[ResourcePackManager](https://www.spigotmc.org/resources/resourcepackmanager.15990/)](https://www.spigotmc.org/resources/resourcepackmanager.15990/)** (or a similar plugin that manages server-side resource packs), follow these steps:
-
 ---
 
 ## 🧩 Step-by-Step: Adding to ResourcePackManager
